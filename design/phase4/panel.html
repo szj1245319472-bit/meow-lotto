@@ -1,0 +1,65 @@
+<aside class="event-panel" role="dialog" aria-labelledby="event-panel-title" data-event-panel hidden>
+ <div class="event-panel-head"><div><h2 id="event-panel-title" tabindex="-1" data-event-title data-stage-text="eventSetup">Event Setup &amp; Records</h2><p data-stage-text="localOnly">Stored only in this browser on this device.</p></div><button type="button" data-event-close data-stage-text="close">Close</button></div>
+ <div class="event-nav" role="group" data-stage-aria="eventSetup">
+  <button type="button" data-manager-tab="people" data-event-tab="people" aria-pressed="true" data-stage-text="participants">Participants</button>
+  <button type="button" data-manager-tab="prizes" data-event-tab="prizes" aria-pressed="false" data-stage-text="prizeSetup">Prizes</button>
+  <button type="button" data-manager-tab="history" data-event-tab="history" aria-pressed="false" data-stage-text="history">Winner history</button>
+ </div>
+ <p class="event-notice" role="status" data-event-note hidden></p>
+ <section data-event-section="people">
+  <div class="event-group">
+   <h3 data-stage-text="importList">Import list</h3>
+   <p data-stage-text="importHelp">Use the Excel template. Employee IDs must be unique.</p>
+   <fieldset data-event-edit-fields>
+    <label class="event-field"><span data-stage-text="selectRoster">Choose Excel roster</span><input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-roster-file></label>
+   </fieldset>
+   <button type="button" data-roster-template data-stage-text="template">Download template</button>
+   <div data-roster-preview hidden></div>
+  </div>
+  <div class="event-group">
+   <h3 data-stage-text="participants">Participants</h3>
+   <form data-person-form>
+    <fieldset class="event-form" data-event-edit-fields>
+     <label class="event-field"><span data-stage-text="employeeId">Employee ID</span><input required maxlength="128" autocomplete="off" data-person-id></label>
+     <label class="event-field"><span data-stage-text="personName">Name</span><input required maxlength="128" autocomplete="off" data-person-name></label>
+     <label class="event-field"><span data-stage-text="department">Department</span><input maxlength="256" autocomplete="off" data-person-dept></label>
+     <div class="event-row-actions"><button type="submit" data-person-save data-stage-text="addPerson">Add participant</button><button type="button" data-person-actions data-person-reset data-stage-text="stopEditing" hidden>Stop editing</button></div>
+    </fieldset>
+   </form>
+   <label class="event-field"><span data-stage-text="search">Search participants</span><input type="search" autocomplete="off" data-person-search></label>
+   <p class="event-meta" data-people-count></p><p data-people-empty data-stage-text="emptyRoster">No participants yet.</p>
+   <div class="event-table"><table><thead><tr><th data-stage-text="employeeId">Employee ID</th><th data-stage-text="personName">Name</th><th data-stage-text="department">Department</th><th data-stage-text="actions">Actions</th></tr></thead><tbody data-person-table></tbody></table></div>
+   <div class="event-pages" data-people-pages hidden></div>
+  </div>
+ </section>
+ <section data-event-section="prizes" hidden>
+  <div class="event-group">
+   <h3 data-stage-text="prizeSetup">Prize setup</h3><p data-stage-text="prizeHelp">Set a total and a default batch size for each prize.</p>
+   <button type="button" data-live-edit data-add-default-prizes data-stage-text="addDefaultPrizes">Add three standard prizes</button>
+   <form data-prize-form>
+    <fieldset class="event-form" data-event-edit-fields>
+     <label class="event-field"><span data-stage-text="prizeName">Prize name</span><input required maxlength="100" autocomplete="off" data-prize-name></label>
+     <label class="event-field"><span data-stage-text="prizeCapacity">Total places (blank = unlimited)</span><input type="number" min="1" step="1" data-prize-capacity></label>
+     <label class="event-field"><span data-stage-text="batchSize">Default batch size</span><input required type="number" min="1" step="1" value="1" data-prize-batch></label>
+     <label class="event-check"><input type="checkbox" data-prize-bonus><span data-stage-text="bonusLabel">Bonus round</span></label>
+     <div class="event-row-actions"><button type="submit" data-prize-save data-stage-text="addPrize">Add prize</button><button type="button" data-prize-actions data-prize-reset data-stage-text="stopEditing" hidden>Stop editing</button></div>
+    </fieldset>
+   </form>
+   <p data-prizes-empty data-stage-text="emptyPrizes">No prizes yet.</p>
+   <div class="event-table"><table><thead><tr><th data-stage-text="prize">Prize</th><th data-stage-text="limit">Total</th><th data-stage-text="confirmed">Confirmed</th><th data-stage-text="batchSize">Default batch</th><th data-stage-text="actions">Actions</th></tr></thead><tbody data-prize-table></tbody></table></div>
+  </div>
+ </section>
+ <section data-event-section="history" hidden>
+  <div class="event-group">
+   <h3 data-stage-text="history">Winner history</h3><p data-stage-text="historyHelp">Only confirmed rounds are shown or exported.</p>
+   <button type="button" data-export-history data-stage-text="export">Export results</button>
+   <p class="event-meta" data-history-count></p><p data-history-empty data-stage-text="emptyHistory">No confirmed draws yet.</p>
+   <div class="event-table"><table><thead><tr><th data-stage-text="prize">Prize</th><th data-stage-text="order">Order</th><th data-stage-text="employeeId">Employee ID</th><th data-stage-text="personName">Name</th><th data-stage-text="department">Department</th><th data-stage-text="confirmedAt">Confirmed at</th></tr></thead><tbody data-history-table></tbody></table></div>
+   <div class="event-pages" data-history-pages hidden></div>
+  </div>
+ </section>
+</aside>
+<dialog class="event-confirm" aria-labelledby="event-ask-title" aria-describedby="event-ask-note" data-event-confirm>
+ <form method="dialog"><h2 id="event-ask-title" data-ask-title></h2><p id="event-ask-note" data-ask-note></p>
+ <div class="event-row-actions"><button value="no" type="submit" data-ask-back data-stage-text="back">Go back</button><button value="yes" type="submit" data-ask-apply></button></div></form>
+</dialog>
