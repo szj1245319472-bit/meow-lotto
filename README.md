@@ -1,3 +1,9 @@
+# Meow Lotto
+
+## Stage preview
+
+![Meow Lotto stage with two cat hosts and the lottery machine](docs/stage-preview.png)
+
 # Build the local-only draw stage
 
 Requirements: Python 3 and Node.js 24. No npm install, CDN, account or API token
