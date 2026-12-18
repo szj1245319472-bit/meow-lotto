@@ -42,4 +42,4 @@ site, source archive and tests should not ship real attendee spreadsheets.
 ## Contributors
 
 - **ATARO**: Project direction and visual feedback.
-- **Tars (ChatGPT)**: AI collaborator for stage development, raffle features, and testing.
+- **GPT (Tars)**: AI collaborator for stage development, raffle features, and testing.
