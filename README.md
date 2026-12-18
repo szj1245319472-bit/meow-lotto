@@ -1,10 +1,12 @@
 # Meow Lotto
 
+A retro 3D raffle show for company events. Two cat hosts present the draw on a virtual stage, with Excel roster import, live winner reveals, and results export. Rosters and draw history stay in the current browser.
+
 ## Stage preview
 
 ![Meow Lotto stage with two cat hosts and the lottery machine](docs/stage-preview.png)
 
-# Build the local-only draw stage
+## Build the local-only draw stage
 
 Requirements: Python 3 and Node.js 24. No npm install, CDN, account or API token
 is used. The source archive includes `design/base/index.html`, the frozen
@@ -36,3 +38,8 @@ Embedded Chinese glyphs are covered by `dist/font-license.txt`.
 For native-browser tests, use the self-contained harnesses in
 `design/phase4/tests/` on a separate local origin from the event. The launcher,
 site, source archive and tests should not ship real attendee spreadsheets.
+
+## Contributors
+
+- **ATARO**: Project direction and visual feedback.
+- **Tars (ChatGPT)**: AI collaborator for stage development, raffle features, and testing.
