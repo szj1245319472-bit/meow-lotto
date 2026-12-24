@@ -4,6 +4,10 @@ A retro 3D raffle show for company events. Two cat hosts present the draw on a v
 
 ## Stage preview
 
+**[Launch the live Meow Lotto demo / 在线预览](https://meow-lotto-preview.nativeflora8.chatgpt.site)**
+
+The hosted demo includes the bilingual Excel template examples; draw data stays in the visitor's browser.
+
 ![Meow Lotto stage with two cat hosts and the lottery machine](docs/stage-preview.png)
 
 ## Build the local-only draw stage
